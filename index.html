@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Company Profile – Dunder Mifflin | RCRM UX Redesign</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- APP SHELL -->
+  <aside class="sidebar" aria-label="Primary">
+    <div class="brand">r</div>
+    <nav class="nav">
+      <button class="nav-btn" aria-label="Dashboard">🏠</button>
+      <button class="nav-btn active" aria-label="Companies">🏢</button>
+      <button class="nav-btn" aria-label="Jobs">💼</button>
+      <button class="nav-btn" aria-label="Candidates">🧑‍💼</button>
+      <button class="nav-btn" aria-label="Emails">✉️</button>
+      <button class="nav-btn" aria-label="Reports">📊</button>
+      <button class="nav-btn" aria-label="Settings">⚙️</button>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <input class="search" placeholder="Search by company, contact, job, email, LinkedIn URL" aria-label="Global search"/>
+    <div class="top-actions">
+      <button class="btn ghost">Book a Demo</button>
+      <button class="btn primary">+ Add</button>
+      <button class="avatar" aria-label="Profile">PD</button>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER: COMPANY SUMMARY + QUICK ACTIONS -->
+  <main class="page">
+    <section class="company-header card">
+      <div class="identity">
+        <div class="logo">DM</div>
+        <div class="meta">
+          <h1 class="company-name">Dunder Mifflin</h1>
+          <div class="sub">
+            Business Supplies & Equipment • San Francisco, CA
+          </div>
+          <div class="links">
+            <a href="#" class="chip">recruitcrm.io</a>
+            <span class="dot"></span>
+            <span>Owner: Venkat</span>
+            <span class="dot"></span>
+            <span>Last activity: Aug 14, 2025, 6:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions" role="group" aria-label="Quick actions">
+        <button class="btn primary">+ Add Job</button>
+        <button class="btn outline">+ Add Contact</button>
+        <button class="btn outline" id="logActivityBtn">✚ Log Activity</button>
+        <button class="btn ghost">⋯ More</button>
+      </div>
+    </section>
+
+    <!-- KPI STRIP -->
+    <section class="kpis">
+      <div class="kpi card" aria-label="Open Jobs">
+        <div class="kpi-label">Open Jobs</div>
+        <div class="kpi-value">3</div>
+      </div>
+      <div class="kpi card" aria-label="Contacts">
+        <div class="kpi-label">Contacts</div>
+        <div class="kpi-value">7</div>
+      </div>
+      <div class="kpi card" aria-label="Candidates in Pipeline">
+        <div class="kpi-label">Candidates</div>
+        <div class="kpi-value">22</div>
+      </div>
+      <div class="kpi card" aria-label="Last 7 days activities">
+        <div class="kpi-label">Activities (7d)</div>
+        <div class="kpi-value">12</div>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <section class="tabs card">
+      <nav class="tablist" role="tablist" aria-label="Company sections">
+        <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-jobs" id="t-jobs">Jobs</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-contacts" id="t-contacts">Contacts</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-candidates" id="t-candidates">Candidates</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-activities" id="t-activities">Activities</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-files" id="t-files">Files</button>
+        <div class="tab-fill"></div>
+        <div class="tab-actions">
+          <button class="btn tiny outline">Filter</button>
+          <button class="btn tiny ghost">Export</button>
+        </div>
+      </nav>
+
+      <!-- TAB PANELS -->
+      <div id="tab-jobs" class="tabpanel active" role="tabpanel" aria-labelledby="t-jobs">
+        <div class="grid">
+          <div class="col main">
+            <!-- Job Card -->
+            <article class="list-card">
+              <div class="list-head">
+                <div>
+                  <a class="title" href="#">Paper Sales Executive</a>
+                  <div class="muted">San Francisco • Full-time</div>
+                </div>
+                <div class="badge success">Open</div>
+              </div>
+              <div class="list-body">
+                <div class="row">
+                  <span class="label">Owner</span><span>Venkat</span>
+                </div>
+                <div class="row">
+                  <span class="label">Candidates in Pipeline</span><span>6</span>
+                </div>
+                <div class="row">
+                  <span class="label">Created</span><span>Aug 10, 2025</span>
+                </div>
+              </div>
+              <div class="list-actions">
+                <button class="btn tiny outline">View Pipeline</button>
+                <button class="btn tiny ghost">Share</button>
+                <button class="btn tiny ghost">⋯</button>
+              </div>
+            </article>
+
+            <article class="list-card">
+              <div class="list-head">
+                <div>
+                  <a class="title" href="#">Account Manager (B2B)</a>
+                  <div class="muted">Remote • Contract</div>
+                </div>
+                <div class="badge warning">On Hold</div>
+              </div>
+              <div class="list-body">
+                <div class="row"><span class="label">Owner</span><span>Priya</span></div>
+                <div class="row"><span class="label">Candidates in Pipeline</span><span>10</span></div>
+                <div class="row"><span class="label">Created</span><span>Aug 02, 2025</span></div>
+              </div>
+              <div class="list-actions">
+                <button class="btn tiny outline">View Pipeline</button>
+                <button class="btn tiny ghost">Share</button>
+                <button class="btn tiny ghost">⋯</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- RIGHT SIDEBAR: ACTIVITY -->
+          <aside class="col side">
+            <div class="side-card">
+              <div class="side-head">Quick Activity</div>
+              <div class="quick-grid">
+                <button class="quick" data-type="note" aria-label="Add Note">📝<span>Note</span></button>
+                <button class="quick" data-type="call" aria-label="Log Call">📞<span>Call</span></button>
+                <button class="quick" data-type="email" aria-label="Log Email">✉️<span>Email</span></button>
+                <button class="quick" data-type="task" aria-label="Add Task">📅<span>Task</span></button>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-head">Recent Activity</div>
+              <ul class="activity">
+                <li><b>Call</b> with Michael Scott • 6m • <span class="muted">Today 10:12</span></li>
+                <li><b>Email</b> sent to Pam Beesly • <span class="muted">Yesterday 5:04 PM</span></li>
+                <li><b>Note</b> added by Venkat • <span class="muted">Aug 14, 6:00 PM</span></li>
+              </ul>
+              <button class="btn tiny outline" id="viewAllActivity">View All</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="tab-contacts" class="tabpanel" role="tabpanel" aria-labelledby="t-contacts" hidden>
+        <div class="table">
+          <div class="table-head">
+            <div>Name</div><div>Title</div><div>Email</div><div>Phone</div><div>City</div><div>Actions</div>
+          </div>
+          <div class="table-row">
+            <div>Michael Scott</div><div>Sr. HR Executive</div><div>contact@recruitcrm.io</div>
+            <div>(541) 754-3010</div><div>New York</div>
+            <div><button class="btn tiny outline">Open</button></div>
+          </div>
+          <div class="table-row">
+            <div>Pam Beesly</div><div>Recruitment Coordinator</div><div>pam@dundermifflin.com</div>
+            <div>(415) 222-1800</div><div>San Francisco</div>
+            <div><button class="btn tiny outline">Open</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-candidates" class="tabpanel" role="tabpanel" aria-labelledby="t-candidates" hidden>
+        <div class="empty">
+          Link candidates by pitching them to Dunder Mifflin’s jobs.
+          <div><button class="btn outline">Assign Candidate</button></div>
+        </div>
+      </div>
+
+      <div id="tab-activities" class="tabpanel" role="tabpanel" aria-labelledby="t-activities" hidden>
+        <ul class="activity big">
+          <li><b>Task</b> — Follow up with CFO • Due tomorrow</li>
+          <li><b>Email</b> — JD shared for Account Manager</li>
+          <li><b>Call</b> — Screening feedback received</li>
+        </ul>
+      </div>
+
+      <div id="tab-files" class="tabpanel" role="tabpanel" aria-labelledby="t-files" hidden>
+        <div class="empty">
+          No files yet. Drag & drop here or
+          <button class="btn outline">Upload</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPANY DETAILS (SECONDARY) -->
+    <section class="details card">
+      <div class="details-grid">
+        <div>
+          <h3>Company Details</h3>
+          <dl class="dl">
+            <div><dt>Industry</dt><dd>Business Supplies & Equipment</dd></div>
+            <div><dt>Company Size</dt><dd>201–500</dd></div>
+            <div><dt>Website</dt><dd><a href="#">dundermifflin.com</a></dd></div>
+            <div><dt>Address</dt><dd>705 Parnassus Ave, San Francisco, CA</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Tags</h3>
+          <div class="tags">
+            <span class="tag">Priority</span>
+            <span class="tag">Paper</span>
+            <span class="tag">West Coast</span>
+          </div>
+          <h3 class="mt24">Notes</h3>
+          <p class="muted">
+            Key client. Prefers weekly summary emails. Avoid Fridays for calls.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SLIDEOVER: LOG ACTIVITY (keeps user in context) -->
+  <aside class="slideover" aria-hidden="true" id="activityPanel">
+    <div class="slideover-panel">
+      <header class="slideover-head">
+        <h3>Log Activity</h3>
+        <button class="icon-btn" id="closeActivity" aria-label="Close">✕</button>
+      </header>
+      <form class="form">
+        <label>Type
+          <select>
+            <option>Call</option><option>Email</option><option>Note</option><option>Task</option>
+          </select>
+        </label>
+        <label>Subject
+          <input type="text" placeholder="Quick summary (shown in timeline)"/>
+        </label>
+        <label>Details
+          <textarea rows="5" placeholder="Outcome, next steps, sentiment…"></textarea>
+        </label>
+        <div class="form-row">
+          <label>Date & Time
+            <input type="datetime-local" />
+          </label>
+          <label>Owner
+            <input type="text" value="Venkat" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="cancelActivity">Cancel</button>
+          <button class="btn primary" type="submit">Save Activity</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <script>
+    // Tab switching with a11y
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.tabpanel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+        panels.forEach(p => { p.classList.remove('active'); p.hidden = true; });
+        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        const target = document.getElementById(tab.getAttribute('aria-controls'));
+        target.hidden = false; target.classList.add('active');
+      });
+    });
+
+    // Slideover
+    const panel = document.getElementById('activityPanel');
+    function openPanel(){ panel.setAttribute('aria-hidden','false'); panel.classList.add('open'); }
+    function closePanel(){ panel.setAttribute('aria-hidden','true'); panel.classList.remove('open'); }
+    document.getElementById('logActivityBtn').addEventListener('click', openPanel);
+    document.getElementById('closeActivity').addEventListener('click', closePanel);
+    document.getElementById('cancelActivity').addEventListener('click', closePanel);
+    // Quick activity shortcuts
+    document.querySelectorAll('.quick').forEach(btn=>{
+      btn.addEventListener('click', openPanel);
+    });
+  </script>
+</body>
+</html>
